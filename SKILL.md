@@ -80,8 +80,9 @@ continue in this session instead.
 ### 1. Clarify
 
 **First, settle which roadmap the phase comes from**, because a project can have several roadmaps and
-phase numbers can repeat across them. If `<profile: roadmaps>` lists exactly one, use it without asking.
-Otherwise ask, offering every roadmap in the profile (or, if it lists none, the roadmap files found in the
+phase numbers can repeat across them. If the user's message names or attaches a roadmap file (e.g.
+`@docs/supplier-roadmap.md`), use it without asking. If `<profile: roadmaps>` lists exactly one, use it
+without asking. Otherwise ask, offering every roadmap in the profile (or, if it lists none, the roadmap files found in the
 repo), with the roadmap that contains the named phase first as the recommended option. If the user did not
 name a phase, ask in the same question set which phase to build, offering the next phases whose
 dependencies have shipped.

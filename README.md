@@ -188,7 +188,7 @@ The skill triggers on phrases like:
 
 You will be asked, in order:
 
-1. Which roadmap (skipped if the profile lists only one), and which phase if you did not name one.
+1. Which roadmap (skipped if you name or attach one, e.g. `/orchestrate-phase S08 @docs/supplier-roadmap.md`, or if the profile lists only one), and which phase if you did not name one.
 2. Any open questions where two readings would produce different work.
 3. To approve the plan (`plan.md`) — nothing is implemented before this.
 4. Who implements each batch, all in one round (recommended option first, with the reason), and
