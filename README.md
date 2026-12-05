@@ -63,13 +63,31 @@ A skill that is not found is treated as not installed.
 
 | Skill | Required? | Used for |
 |---|---|---|
-| **`delegate-setup`** | Recommended | Defines the fleet *lanes* (`feature`, `tests`, `ui`) and which implementer each lane uses. Step 4 runs its `scripts/config.mjs load` to recommend an implementer per batch. Without it, the skill still asks you, just without a lane-based recommendation. |
-| **`*-delegate` skills** (`codex-delegate`, `claude-delegate`, `opencode-delegate`, `cursor-delegate`, …) | Required for each CLI you want to delegate to | Run a batch through that CLI in the background and resume it for fixes. Install at least one, plus the CLI itself, authenticated. If you install none, only the **in-session subagent** option is available. |
+| **`delegate-setup`** ([amElnagdy/delegate-skills](https://github.com/amElnagdy/delegate-skills)) | Recommended | Defines the fleet *lanes* (`feature`, `tests`, `ui`) and which implementer each lane uses. Step 4 runs its `scripts/config.mjs load` to recommend an implementer per batch. Without it, the skill still asks you, just without a lane-based recommendation. |
+| **`*-delegate` skills** (`codex-delegate`, `claude-delegate`, `opencode-delegate`, `cursor-delegate`, …) ([amElnagdy/delegate-skills](https://github.com/amElnagdy/delegate-skills)) | Required for each CLI you want to delegate to | Run a batch through that CLI in the background and resume it for fixes. Install at least one, plus the CLI itself, authenticated. If you install none, only the **in-session subagent** option is available. |
 | **`impeccable`** ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)) | Recommended for UI projects | `ui`-lane batches tell the implementer to load it and follow its design rules; the reviewer runs its `audit` on changed screens; small UI changes follow its rules. Without it, implementers match the project's DESIGN.md / existing screens. |
-| **`clean-code-guard`** | Optional | A good choice for the profile's **Self-check skill** (step 7). If none is set or it is not installed, the built-in `/simplify` is used. |
+| **`clean-code-guard`** ([amElnagdy/guard-skills](https://github.com/amElnagdy/guard-skills)) | Optional | A good choice for the profile's **Self-check skill** (step 7). If none is set or it is not installed, the built-in `/simplify` is used. |
 
-> These skills are separate projects: install them from their own repositories into the same skills
-> folder as this one.
+These are separate projects. Install them with the [Skills CLI](https://github.com/vercel-labs/skills)
+(`npx skills`) or the project's own installer, as their READMEs describe:
+
+```bash
+# Delegation: the lane setup plus one implementer skill per CLI you use
+npx skills add amElnagdy/delegate-skills --skill delegate-setup
+npx skills add amElnagdy/delegate-skills --skill codex-delegate
+npx skills add amElnagdy/delegate-skills --skill claude-delegate
+# or every delegate skill at once:
+npx skills add amElnagdy/delegate-skills
+
+# Self-check
+npx skills add amElnagdy/guard-skills --skill clean-code-guard
+
+# UI design
+npx impeccable install
+```
+
+Add `--agent claude-code` to an `npx skills add` command to install for Claude Code only, or `--global`
+to install for every project. Then run `delegate-setup` once to map lanes to implementers (see below).
 
 ## Installation
 
@@ -94,7 +112,7 @@ git clone https://github.com/taher-qwaider/Orchestrate-phase.git "$env:USERPROFI
 git clone https://github.com/taher-qwaider/Orchestrate-phase.git .claude/skills/orchestrate-phase
 ```
 
-Then install the dependency skills above the same way, and restart Claude Code (or start a new session).
+Then install the dependency skills (see "Dependencies" above), and restart Claude Code (or start a new session).
 Check it is loaded: the skill list should show `orchestrate-phase`.
 
 The folder must contain:
