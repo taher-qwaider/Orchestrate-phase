@@ -72,6 +72,10 @@ Rules:
 - Test policy: <from profile>. Install no packages.
 - Run these formatters/linters on the files you change: <from profile>.
 - Run the batch's verify step.
+[only if this batch runs in parallel] - You are working in the git worktree at <worktree path>, on branch
+  <batch branch>. Edit files only inside it. Other batches are being written at the same time, so touch
+  nothing outside your batch's files. Skip the verify step if it cannot run here (missing `.env`,
+  dependencies, or database); the orchestrator verifies after merging.
 [only if this is a ui batch and impeccable is installed] - This batch builds UI. If the `impeccable` skill is
   available to you, load it and follow its setup and craft floor before editing UI files. Otherwise read
   the project's DESIGN.md and PRODUCT.md, if they exist, and match the existing screens.

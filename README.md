@@ -29,6 +29,12 @@ recommendation based on its lane (`feature`, `tests`, `ui`). The choices are sav
 resumed session does not ask again. The orchestrator always reads the diff, runs the verify step itself,
 and commits. It never merges or pushes to your base branch; one branch per phase, you merge after testing.
 
+**Parallel batches.** Each batch in `tasks.md` lists the batches it depends on. When two or more batches
+are independent (no dependency between them, no shared files), the same round of questions asks whether
+to run them in parallel. If you allow it, each one is written in its own git worktree (up to 3 at a
+time), then cherry-picked onto the phase branch and verified there one by one, and the whole group is
+verified once more together. A conflict sends that batch back to sequential.
+
 A phase can be **resumed** at any time: the skill works out where it stopped from the phase folder
 (`plan.md`, `tasks.md`, ticked batches, `summary.md`) and the branch.
 
@@ -149,8 +155,9 @@ You will be asked, in order:
 1. Which roadmap (skipped if the profile lists only one), and which phase if you did not name one.
 2. Any open questions where two readings would produce different work.
 3. To approve the plan (`plan.md`) — nothing is implemented before this.
-4. Who implements each batch, all in one round (recommended option first, with the reason). You are
-   asked again only if a batch still fails verification after a fix.
+4. Who implements each batch, all in one round (recommended option first, with the reason), and
+   whether independent batches may run in parallel. You are asked again only if a batch still fails
+   verification after a fix.
 5. Which review findings to fix.
 
 At the end you get `summary.md`: what shipped, what to check by hand, what was left out and which phase

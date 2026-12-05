@@ -125,14 +125,18 @@ Give each batch a lane: screens, components, styling → `ui`; test files → `t
 ```markdown
 ## Batch 2 — Models and the demo seeder
 
-- **Lane:** feature · **Implementer:** codex
+- **Lane:** feature · **Implementer:** codex · **Depends on:** batch 1
 - [ ] `app/Models/Organization.php` — status cast, `restaurantProfile()` relation
 - [ ] `database/seeders/DemoOrganizationSeeder.php` — reproduces the feature's mock data
 - **Verify:** `php artisan migrate:fresh --seed` runs clean; `tinker` shows the seeded organization.
 - **Out of scope:** the document models (batch 4).
 ```
 
-Every batch has a **Verify** line with a command or check you can run yourself.
+Every batch has a **Verify** line with a command or check you can run yourself, and a **Depends on**
+line naming the earlier batches whose code it uses (`none` if it uses none). Two batches are
+**independent** when neither depends on the other, directly or through another batch, and they touch no
+file in common, including shared registries such as route files, translation files, lockfiles, or
+migration ordering. When in doubt, make it a dependency.
 
 **Then assign implementers for all batches at once.** Never start implementing without the user's answer.
 
@@ -145,14 +149,20 @@ Every batch has a **Verify** line with a command or check you can run yourself.
    the recommendation), in as few calls as the 4-question limit allows. Offer up to four options from:
    `codex`, `claude` (Claude Code CLI), other installed `*-delegate` implementers that are authenticated
    (e.g. `opencode`), and **In-session subagent**.
+4. If two or more batches whose dependencies are all met at the same point are independent of each
+   other, add one question to the same round: run them in parallel (faster; each runs in its own git
+   worktree and is merged back) or one after another. Name the batches. Recommend parallel only when
+   they are clearly independent and none is a schema or migration batch; otherwise recommend sequential.
 
-Write each answer into the batch's **Implementer** field, then commit `tasks.md`. A profile implementer
-model applies only to batches assigned to an in-session subagent.
+Write each answer into the batch's **Implementer** field, and an approved parallel group as a line at the
+top of `tasks.md` (`**Parallel:** batches 3, 4, 5`). Then commit `tasks.md`. A profile implementer model
+applies only to batches assigned to an in-session subagent.
 
 ### 5. Implement
 
-Run the batches in order and never in parallel, because later batches build on earlier ones. Dispatch each
-batch to the implementer recorded in `tasks.md`:
+Run the batches in order, one at a time, because later batches build on earlier ones. The exception is a
+parallel group the user approved in step 4 (see "Parallel batches" below). Dispatch each batch to the
+implementer recorded in `tasks.md`:
 
 - **A delegated CLI** — load that `<implementer>-delegate` skill and follow its loop. The brief is the
   Implementer prompt from `references/agent-prompts.md`, filled in the same way. Dispatch with
@@ -176,6 +186,29 @@ After each batch:
    via `SendMessage`, a delegated CLI via its delegate skill's resume (e.g. `--session <threadId>` from
    `result.json`) with a delta brief. If it still fails after that fix, ask the user whether to reassign
    the batch. If the fix would change the approved plan, stop and ask the user.
+
+#### Parallel batches
+
+Only for a group the user approved, and only once every batch it depends on has landed. Run at most 3
+batches at a time.
+
+Worktrees are only where the code gets written. A fresh worktree lacks untracked files (`.env`,
+`vendor/`, `node_modules/`), and parallel verify runs would share one database or port, so all
+verification happens on the phase branch, one batch at a time.
+
+1. For each batch, create a worktree from the phase branch's current commit:
+   `git worktree add ../<repo>-batch-<N> -b <phase branch>-batch-<N>`. Dispatch the implementer there
+   with the Implementer prompt's parallel line: a subagent is told the worktree path, a delegated CLI
+   gets it through its working-directory flag (e.g. `--cd` for `codex-delegate`).
+2. Dispatch all of them. As each finishes, read its diff against its tasks (as in "After each batch",
+   item 1) and commit it on its worktree branch.
+3. When all are committed, take them one at a time in batch order: cherry-pick the commit onto the phase
+   branch, run that batch's verify step, then tick it in `tasks.md` and commit the tick. If a cherry-pick conflicts, abort
+   it, tell the user, and redo that batch sequentially on the phase branch. If verify fails, get it fixed
+   by the same implementer on the phase branch before taking the next batch.
+4. Run every verify step of the group once more together, since each was checked with only the earlier
+   ones in place. Then remove the worktrees and their branches (`git worktree remove`, `git branch -D`)
+   and report what landed.
 
 ### 6. Review
 
