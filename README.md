@@ -91,8 +91,26 @@ to install for every project. Then run `delegate-setup` once to map lanes to imp
 
 ## Installation
 
+### With npx (recommended)
+
+Using the [Skills CLI](https://github.com/vercel-labs/skills), the same way as the dependencies:
+
+```bash
+# this project only
+npx skills add taher-qwaider/Orchestrate-phase --agent claude-code
+
+# every project
+npx skills add taher-qwaider/Orchestrate-phase --agent claude-code --global
+```
+
+Leave out `--agent claude-code` to choose agents interactively. A project install also writes
+`skills-lock.json`; commit it so teammates can restore the same version with `npx skills install`. To
+update later, run `npx skills update`.
+
+### With git clone
+
 Skills live in `~/.claude/skills/<skill-name>/` (all projects) or `<project>/.claude/skills/<skill-name>/`
-(one project only).
+(one project only). The folder must be named `orchestrate-phase`.
 
 **macOS / Linux / Git Bash**
 
