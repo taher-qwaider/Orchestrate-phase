@@ -1,0 +1,22 @@
+[
+  {"query": "let's build phase 03 from docs/admin-roadmap.md, the supplier onboarding one", "should_trigger": true},
+  {"query": "next phase please. phase 4 shipped yesterday and I merged the branch", "should_trigger": true},
+  {"query": "continue the build where we left off, I think batch 3 of the checkout phase was half done", "should_trigger": true},
+  {"query": "can you re-plan phase 05? the client changed how invoices are approved, so the plan is wrong now", "should_trigger": true},
+  {"query": "where does the payments phase stand? did the review run yet?", "should_trigger": true},
+  {"query": "start the reporting phase of the roadmap, i want codex to do most of the batches and you review", "should_trigger": true},
+  {"query": "implement phase 2 (orders + order items tables, the orders list screen, and the seeder)", "should_trigger": true},
+  {"query": "plan the notifications phase but don't write any code until I approve it", "should_trigger": true},
+  {"query": "pick up phase 07 of the mobile roadmap — dependencies are done", "should_trigger": true},
+  {"query": "we have .claude/implement-phase.md set up. quick fix: the invoice list shows dates in UTC instead of the user's timezone", "should_trigger": true},
+  {"query": "small tweak in this repo (profile is in .claude/implement-phase.md): rename the Submit button on the supplier form to Save and keep the translations in sync", "should_trigger": true},
+  {"query": "what's the difference between a roadmap phase and a sprint? explain like I'm a junior PM", "should_trigger": false},
+  {"query": "write me a roadmap for a restaurant ordering SaaS, split into 6 phases with dependencies", "should_trigger": false},
+  {"query": "review this PR for security issues: https://github.com/acme/shop/pull/412", "should_trigger": false},
+  {"query": "have codex refactor app/Services/PricingService.php to remove the duplicated discount logic", "should_trigger": false},
+  {"query": "set up delegation lanes so ui work goes to claude and tests go to opencode", "should_trigger": false},
+  {"query": "the phase 3 summary.md mentions a migration issue — what does 'unbounded load' mean in that context?", "should_trigger": false},
+  {"query": "polish the dashboard cards, the spacing and typography feel off", "should_trigger": false},
+  {"query": "in my scratch script fix the off-by-one in the loop on line 12, no repo, just the file I pasted", "should_trigger": false},
+  {"query": "how does the moon's phase affect tides? need a short explanation for a school project", "should_trigger": false}
+]
